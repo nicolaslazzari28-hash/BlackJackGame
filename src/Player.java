@@ -14,7 +14,6 @@ public class Player {
     public void hit(Card newCard){
         Card[] newHand = new Card[handSize+1];
         handSize++;
-
         for(int i = 0; i < hand.length; i++){
             newHand[i] = hand[i];
         }

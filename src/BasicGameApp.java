@@ -110,6 +110,34 @@ public class BasicGameApp implements Runnable, KeyListener {
     private void render() {
         Graphics2D g = (Graphics2D) bufferStrategy.getDrawGraphics();
         g.clearRect(0, 0, WIDTH, HEIGHT);
+        g.setColor(Color.green);
+        g.fillRect(0,0,1000,700);
+        g.setColor(Color.black);
+        g.setFont(new Font("Arial", Font.BOLD,15));
+        g.drawString("Player: ", 500, 350);
+        for(int i = 0; i < user.handSize; i++){
+            g.drawString(user.hand[i].getInfo(), 500, 400 + 30 * i);
+        }
+        g.drawString("Dealer: ", 300, 350);
+        for(int i = 0; i < dealer.handSize; i++){
+            g.drawString(dealer.hand[i].getInfo(), 300, 400 + 30 * i);
+        }
+        if (dealer.getHandValue() > 21) {
+            g.setFont(new Font("Arial", Font.BOLD,100));
+            g.drawString("you win",400,350);
+        }
+        if (user.getHandValue() > 21)
+        { g.setFont(new Font("Arial", Font.BOLD,100));
+            g.drawString("you lose",400,350);
+        }
+        if (user.getHandValue() == dealer.getHandValue() ){
+            g.setFont(new Font("Arial", Font.BOLD,100));
+            g.drawString("Push",400,350);
+        }
+        if(user.getHandValue() < dealer.getHandValue()){
+            g.setFont(new Font("Arial", Font.BOLD,100));
+            g.drawString("you lose",400,350);
+        }
 
         //draw the images
         // Signature: drawImage(Image img, int x, int y, int width, int height, ImageObserver observer)
@@ -203,8 +231,29 @@ public class BasicGameApp implements Runnable, KeyListener {
 
     @Override
     public void keyReleased(KeyEvent e) {
-        user.hit(deck[indexInDeck]);
-        indexInDeck = indexInDeck +1;
+        //System.out.println(e.getKeyCode());
+
+        if (e.getKeyCode() == 72) { // h: hit
+            System.out.println("User's Cards");
+            user.hit(deck[indexInDeck]);
+            indexInDeck = indexInDeck + 1;
+            if (user.getHandValue() > 21){System.out.println("You lose");}
+        }
+
+
+        else if(e.getKeyCode() == 83){ // s: stand
+            while(dealer.getHandValue() < 17 || dealer.getHandValue() < user.getHandValue()){
+                System.out.println("Dealer's Cards");
+                dealer.hit(deck[indexInDeck]);
+                indexInDeck = indexInDeck + 1;
+                if (dealer.getHandValue() > 21)
+                {
+                    System.out.println("You Win");
+
+                }
+            }
+           // if ();
+        }
     }
 //^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX

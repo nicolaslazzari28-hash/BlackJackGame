@@ -27,6 +27,11 @@ public class Card {
         };
     }
     public void printInfo(){
-        System.out.println(name + "of" + suit+"value= "+value);
+        System.out.println(name + " of " + suit+" (value = "+value + ")");
     }
+
+    public String getInfo(){
+        return name + "of" + suit+"value= "+value;
+    }
+
 }
